@@ -1,4 +1,4 @@
-# Logs
+node_modules/.envdist/build/# Logs
 logs
 *.log
 npm-debug.log*
