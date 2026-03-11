@@ -6,6 +6,7 @@ import { useToast } from "@/hooks/use-toast";
 import {
   Upload,
   Trash2,
+  Download,
   LogOut,
   Image as ImageIcon,
   Loader2,
@@ -136,11 +137,9 @@ const AdminDashboard = () => {
     if (successCount > 0) {
       toast({
         title: "Upload Complete",
-        description: `${successCount} image${
-          successCount > 1 ? "s" : ""
-        } uploaded successfully${
-          failCount > 0 ? `, ${failCount} failed` : ""
-        }.`,
+        description: `${successCount} image${successCount > 1 ? "s" : ""
+          } uploaded successfully${failCount > 0 ? `, ${failCount} failed` : ""
+          }.`,
       });
     }
 
@@ -262,11 +261,10 @@ const AdminDashboard = () => {
               onDragLeave={handleDrag}
               onDragOver={handleDrag}
               onDrop={handleDrop}
-              className={`relative border-2 border-dashed rounded-xl p-8 text-center transition-all duration-300 cursor-pointer ${
-                dragActive
+              className={`relative border-2 border-dashed rounded-xl p-8 text-center transition-all duration-300 cursor-pointer ${dragActive
                   ? "border-emerald-400 bg-emerald-500/10"
                   : "border-slate-600 hover:border-slate-500 hover:bg-slate-700/30"
-              }`}
+                }`}
             >
               <input
                 type="file"
@@ -276,9 +274,8 @@ const AdminDashboard = () => {
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
               />
               <Plus
-                className={`h-10 w-10 mx-auto mb-3 ${
-                  dragActive ? "text-emerald-400" : "text-slate-500"
-                }`}
+                className={`h-10 w-10 mx-auto mb-3 ${dragActive ? "text-emerald-400" : "text-slate-500"
+                  }`}
               />
               <p className="text-slate-300 font-medium">
                 Drop images here or click to browse
@@ -400,28 +397,40 @@ const AdminDashboard = () => {
                   />
 
                   {/* Hover overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3">
-                    <p className="text-white text-xs font-medium truncate mb-2">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-2.5">
+                    <p className="text-white text-xs font-medium truncate mb-1">
                       {image.original_name}
                     </p>
-                    <p className="text-slate-400 text-[10px] mb-3">
+                    <p className="text-slate-400 text-[10px] mb-2">
                       {new Date(image.uploaded_at).toLocaleDateString()}
                     </p>
-                    <Button
-                      onClick={() => handleDelete(image.id)}
-                      disabled={deletingId === image.id}
-                      size="sm"
-                      className="w-full bg-red-500/80 hover:bg-red-500 text-white text-xs py-1 h-7"
-                    >
-                      {deletingId === image.id ? (
-                        <Loader2 className="h-3 w-3 animate-spin" />
-                      ) : (
-                        <>
-                          <Trash2 className="h-3 w-3 mr-1" />
-                          Delete
-                        </>
-                      )}
-                    </Button>
+                    <div className="flex flex-col gap-1.5">
+                      <Button
+                        asChild
+                        size="sm"
+                        className="w-full bg-emerald-500/80 hover:bg-emerald-500 text-white text-xs py-1 h-7"
+                      >
+                        <a href={image.file_path} download={image.original_name}>
+                          <Download className="h-3 w-3 mr-1" />
+                          Download
+                        </a>
+                      </Button>
+                      <Button
+                        onClick={() => handleDelete(image.id)}
+                        disabled={deletingId === image.id}
+                        size="sm"
+                        className="w-full bg-red-500/80 hover:bg-red-500 text-white text-xs py-1 h-7"
+                      >
+                        {deletingId === image.id ? (
+                          <Loader2 className="h-3 w-3 animate-spin" />
+                        ) : (
+                          <>
+                            <Trash2 className="h-3 w-3 mr-1" />
+                            Delete
+                          </>
+                        )}
+                      </Button>
+                    </div>
                   </div>
                 </div>
               ))}

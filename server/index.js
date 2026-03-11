@@ -145,9 +145,21 @@ async function seedExistingImages() {
 async function startServer() {
   const database = await initDatabase();
 
-  // Routes
+  // API Routes
   app.use("/api/auth", authRoutes);
   app.use("/api/images", imageRoutes(database));
+
+  // Serve React frontend (production)
+  const frontendPath = path.join(__dirname, "../dist");
+  if (fs.existsSync(frontendPath)) {
+    app.use(express.static(frontendPath));
+    app.get("*", (req, res) => {
+      if (!req.path.startsWith("/api")) {
+        res.sendFile(path.join(frontendPath, "index.html"));
+      }
+    });
+    console.log("📦 Serving frontend from /dist");
+  }
 
   app.listen(PORT, () => {
     console.log(`🚀 Server running on http://localhost:${PORT}`);
